@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+ml-service/data/raw/*
+ml-service/data/processed/*
+!ml-service/data/raw/.gitkeep
+!ml-service/data/processed/.gitkeep
+ml-service/models/*
+!ml-service/models/.gitkeep
+node_modules/
+backend/target/
+.idea/
+.vscode/
+*.log
