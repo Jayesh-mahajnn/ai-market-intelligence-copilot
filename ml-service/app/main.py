@@ -3,6 +3,7 @@ from fastapi import FastAPI, HTTPException
 
 from app import config
 from app.risk import compute_risk, load_processed
+from app.sentiment import load_summary
 
 app = FastAPI(
     title="AI Market Intelligence Copilot - ML Service",
@@ -28,6 +29,18 @@ def risk(symbol: str) -> dict:
         raise HTTPException(status_code=404, detail=f"Unknown symbol: {symbol}")
     try:
         result = compute_risk(load_processed(symbol))
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    return {"symbol": symbol, **result, "disclaimer": "Educational, not financial advice."}
+
+@app.get("/sentiment/{symbol}")
+def sentiment(symbol: str) -> dict:
+    if symbol not in config.SYMBOLS:
+        raise HTTPException(status_code=404, detail=f"Unknown symbol: {symbol}")
+    try:
+        result = load_summary(symbol)
     except FileNotFoundError as exc:
         raise HTTPException(status_code=503, detail=str(exc))
     except ValueError as exc:
