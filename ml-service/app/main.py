@@ -8,7 +8,7 @@ from app.sentiment import load_summary
 app = FastAPI(
     title="AI Market Intelligence Copilot - ML Service",
     description="Educational project. Not financial advice.",
-    version="0.1.0",
+    version="0.1.0",    
 )
 
 
